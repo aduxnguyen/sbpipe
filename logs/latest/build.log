@@ -1,0 +1,26 @@
+make: Entering directory '/home/student/sbpipe'
+make -C driver BUG=
+make[1]: Entering directory '/home/student/sbpipe/driver'
+make -C /lib/modules/7.0.0-44-generic/build M=/home/student/sbpipe/driver CC=x86_64-linux-gnu-gcc modules
+make[2]: Entering directory '/usr/src/linux-headers-7.0.0-44-generic'
+make[3]: Entering directory '/home/student/sbpipe/driver'
+  CC [M]  sbpipe.o
+  MODPOST Module.symvers
+  CC [M]  sbpipe.mod.o
+  CC [M]  .module-common.o
+  LD [M]  sbpipe.ko
+  BTF [M] sbpipe.ko
+Skipping BTF generation for sbpipe.ko due to unavailability of vmlinux
+make[3]: Leaving directory '/home/student/sbpipe/driver'
+make[2]: Leaving directory '/usr/src/linux-headers-7.0.0-44-generic'
+make[1]: Leaving directory '/home/student/sbpipe/driver'
+make -k -C tests
+make[1]: Entering directory '/home/student/sbpipe/tests'
+mkdir -p bin
+cc -O2 -g -std=gnu11 -Wall -Wextra -Werror -pthread -o bin/t_basic t_basic.c
+cc -O2 -g -std=gnu11 -Wall -Wextra -Werror -pthread -o bin/t_blocking t_blocking.c
+cc -O2 -g -std=gnu11 -Wall -Wextra -Werror -pthread -o bin/t_efault_poll t_efault_poll.c
+cc -O2 -g -std=gnu11 -Wall -Wextra -Werror -pthread -o bin/t_nonblock_signal t_nonblock_signal.c
+cc -O2 -g -std=gnu11 -Wall -Wextra -Werror -pthread -o bin/stress stress.c
+make[1]: Leaving directory '/home/student/sbpipe/tests'
+make: Leaving directory '/home/student/sbpipe'

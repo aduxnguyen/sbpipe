@@ -1,0 +1,17 @@
+[ 3534.079061] sbpipe-test-14328-1796852294 BEGIN
+[ 3534.109527] sbpipe: registered 2 devices (major=239, capacity=4096)
+[ 3665.394236] audit: type=1400 audit(1796852430.329:250): apparmor="DENIED" operation="open" class="file" profile="who" name="/etc/nsswitch.conf" pid=14744 comm="who" requested_mask="r" denied_mask="r" fsuid=0 ouid=0
+[ 3665.394828] audit: type=1400 audit(1796852430.329:251): apparmor="DENIED" operation="open" class="file" profile="who" name="/etc/passwd" pid=14744 comm="who" requested_mask="r" denied_mask="r" fsuid=0 ouid=0
+[ 3665.395755] audit: type=1400 audit(1796852430.332:252): apparmor="DENIED" operation="open" class="file" profile="who" name="/etc/nsswitch.conf" pid=14744 comm="who" requested_mask="r" denied_mask="r" fsuid=0 ouid=0
+[ 3665.396021] audit: type=1400 audit(1796852430.332:253): apparmor="DENIED" operation="open" class="file" profile="who" name="/etc/passwd" pid=14744 comm="who" requested_mask="r" denied_mask="r" fsuid=0 ouid=0
+[ 3665.398927] audit: type=1400 audit(1796852430.332:254): apparmor="DENIED" operation="open" class="file" profile="who" name="/etc/nsswitch.conf" pid=14744 comm="who" requested_mask="r" denied_mask="r" fsuid=0 ouid=0
+[ 3665.398941] audit: type=1400 audit(1796852430.332:255): apparmor="DENIED" operation="open" class="file" profile="who" name="/etc/passwd" pid=14744 comm="who" requested_mask="r" denied_mask="r" fsuid=0 ouid=0
+[ 3807.330593] sbpipe: unregistered
+[ 3807.419889] sbpipe: registered 2 devices (major=239, capacity=128)
+[ 3808.030358] sbpipe: unregistered
+[ 3808.084358] sbpipe: capacity=10 khong hop le (phai tu 64 den 16777216)
+[ 3808.178921] sbpipe: registered 2 devices (major=239, capacity=4096)
+[ 3808.256228] sbpipe: unregistered
+[ 3808.312001] sbpipe: registered 2 devices (major=239, capacity=4096)
+[ 3808.422716] sbpipe: unregistered
+[ 3808.450340] sbpipe-test-14328-1796852294 END

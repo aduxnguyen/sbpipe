@@ -1,0 +1,3 @@
+# Mã nguồn chạy trên Linux: luôn dùng xuống dòng kiểu LF, kể cả khi commit từ Windows.
+* text=auto eol=lf
+*.pdf binary

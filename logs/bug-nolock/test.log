@@ -1,0 +1,51 @@
+=== sbpipe: chay bo test luc 2026-12-09 21:37:58 ===
+kernel=7.0.0-44-generic cpus=4 gcc=15.2.0 STRESS_SECS=20 BUG=nolock
+
+--- build ---
+[PASS] BUILD bien dich driver va bo test khong co canh bao
+
+--- t_basic ---
+[PASS] TC03 (S3) Hai thiet bi doc lap
+[PASS] TC04 (S4) lseek tra ESPIPE
+[PASS] TC05 (R1) Doc FIFO, doc mot phan, xoa khoi buffer
+[PASS] TC06 (R1) Du lieu dung khi ring buffer quay vong
+[PASS] TC09 (R4) Ghi mot phan khi khong du cho
+
+--- t_blocking ---
+[PASS] TC07 (R2) read() ngu khi rong va thuc day khi co du lieu
+[PASS] TC08 (R3) EOF khi buffer rong va khong con tien trinh ghi
+[PASS] TC10 (R5) write() ngu khi day va thuc day khi co cho
+[PASS] TC11 (R6) ghi toi da 64 byte la nguyen tu
+[PASS] TC21 (C2) tien trinh dang ngu khong giu lock cua thiet bi
+
+--- t_nonblock_signal ---
+[PASS] TC13 (R7) O_NONBLOCK tra EAGAIN
+[PASS] TC14 (R8) read() dang ngu nhan tin hieu
+[PASS] TC15 (R8) write() dang ngu nhan tin hieu
+
+--- t_efault_poll ---
+[PASS] TC16 (R9) read voi con tro user khong hop le
+[PASS] TC17 (R9) write voi con tro user khong hop le
+[PASS] TC18 (R10) poll theo trang thai buffer
+
+--- stress ---
+    tc12: writers=[0,0,5,104] doc=59 bytes=2351
+    ly do: stress.c:612: (0) sai: vi_pham='do dai ban ghi khong hop le' thread=0 mong_doi=0 thuc_te=0 (rec_len=0)
+[FAIL] TC12 (R6, C1) ban ghi nguyen tu do dai thay doi, 4 luong ghi va 1 luong doc
+    writers: w0=21 w1=25 w2=26 w3=9 (total=81)
+    readers: r0=2 r1=0 r2=2 r3=4 (total=8)
+    tong_byte=512 thoi_gian=0.08s thong_luong=0.01 MB/s
+    ly do: stress.c:1217: (0) sai: vi_pham='sai nhan dang SBP1 (tron du lieu)' thread=2 mong_doi=0 thuc_te=3180981796209230587 (magic=c3cad1d8 wid=4109231839)
+[FAIL] TC20 (C1, R6) stress test 4 luong ghi va 4 luong doc
+
+--- t_module ---
+[PASS] TC01 (S1,S2) nap module tao tu dong hai thiet bi
+[PASS] TC02 (S3) tham so capacity
+[PASS] TC19 (R11) rmmod khi con file mo
+
+--- kernel log ---
+[PASS] TC22 (C3) kernel log khong co oops/BUG/WARNING trong suot qua trinh test
+
+=== Tong ket ===
+Dat: 21   Khong dat: 2
+KET QUA: CO TEST CASE KHONG DAT

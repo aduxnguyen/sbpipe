@@ -1,0 +1,13 @@
+# Sản phẩm biên dịch của Kbuild
+*.o
+*.ko
+*.mod
+*.mod.c
+*.cmd
+.*.cmd
+Module.symvers
+modules.order
+.tmp_versions/
+
+# Chương trình test đã biên dịch
+tests/bin/

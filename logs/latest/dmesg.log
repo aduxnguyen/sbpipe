@@ -1,0 +1,11 @@
+[ 4021.479386] sbpipe-test-17360-1796852777 BEGIN
+[ 4021.492453] sbpipe: registered 2 devices (major=239, capacity=4096)
+[ 4096.791925] sbpipe: unregistered
+[ 4096.831020] sbpipe: registered 2 devices (major=239, capacity=128)
+[ 4097.433672] sbpipe: unregistered
+[ 4097.475148] sbpipe: capacity=10 khong hop le (phai tu 64 den 16777216)
+[ 4097.535588] sbpipe: registered 2 devices (major=239, capacity=4096)
+[ 4097.609589] sbpipe: unregistered
+[ 4097.659523] sbpipe: registered 2 devices (major=239, capacity=4096)
+[ 4097.771141] sbpipe: unregistered
+[ 4097.788303] sbpipe-test-17360-1796852777 END

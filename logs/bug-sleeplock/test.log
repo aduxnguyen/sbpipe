@@ -1,0 +1,47 @@
+=== sbpipe: chay bo test luc 2026-12-09 21:38:14 ===
+kernel=7.0.0-44-generic cpus=4 gcc=15.2.0 STRESS_SECS=20 BUG=sleeplock
+
+--- build ---
+[PASS] BUILD bien dich driver va bo test khong co canh bao
+
+--- t_basic ---
+[PASS] TC03 (S3) Hai thiet bi doc lap
+[PASS] TC04 (S4) lseek tra ESPIPE
+[PASS] TC05 (R1) Doc FIFO, doc mot phan, xoa khoi buffer
+[PASS] TC06 (R1) Du lieu dung khi ring buffer quay vong
+[PASS] TC09 (R4) Ghi mot phan khi khong du cho
+
+--- t_blocking ---
+[FAIL] TC07 (R2) read() ngu khi rong va thuc day khi co du lieu -- qua thoi gian (nghi deadlock)
+[FAIL] TC08 (R3) EOF khi buffer rong va khong con tien trinh ghi -- qua thoi gian (nghi deadlock)
+[PASS] TC10 (R5) write() ngu khi day va thuc day khi co cho
+[PASS] TC11 (R6) ghi toi da 64 byte la nguyen tu
+[FAIL] TC21 (C2) tien trinh dang ngu khong giu lock cua thiet bi -- qua thoi gian (nghi deadlock)
+
+--- t_nonblock_signal ---
+[PASS] TC13 (R7) O_NONBLOCK tra EAGAIN
+[FAIL] TC14 (R8) read() dang ngu nhan tin hieu -- qua thoi gian (nghi deadlock)
+[PASS] TC15 (R8) write() dang ngu nhan tin hieu
+
+--- t_efault_poll ---
+[PASS] TC16 (R9) read voi con tro user khong hop le
+[PASS] TC17 (R9) write voi con tro user khong hop le
+[PASS] TC18 (R10) poll theo trang thai buffer
+
+--- stress ---
+[FAIL] TC12 (R6, C1) ban ghi nguyen tu do dai thay doi, 4 luong ghi va 1 luong doc -- qua thoi gian (nghi deadlock)
+    t=10s written=287 read=287
+    t=20s written=287 read=287
+[FAIL] TC20 (C1, R6) stress test 4 luong ghi va 4 luong doc -- qua thoi gian (nghi deadlock)
+
+--- t_module ---
+[PASS] TC01 (S1,S2) nap module tao tu dong hai thiet bi
+[PASS] TC02 (S3) tham so capacity
+[PASS] TC19 (R11) rmmod khi con file mo
+
+--- kernel log ---
+[PASS] TC22 (C3) kernel log khong co oops/BUG/WARNING trong suot qua trinh test
+
+=== Tong ket ===
+Dat: 17   Khong dat: 6
+KET QUA: CO TEST CASE KHONG DAT

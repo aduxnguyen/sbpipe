@@ -1,0 +1,55 @@
+=== sbpipe: chay bo test luc 2026-12-09 21:46:17 ===
+kernel=7.0.0-44-generic cpus=4 gcc=15.2.0 STRESS_SECS=60 BUG=none
+
+--- build ---
+[PASS] BUILD bien dich driver va bo test khong co canh bao
+
+--- t_basic ---
+[PASS] TC03 (S3) Hai thiet bi doc lap
+[PASS] TC04 (S4) lseek tra ESPIPE
+[PASS] TC05 (R1) Doc FIFO, doc mot phan, xoa khoi buffer
+[PASS] TC06 (R1) Du lieu dung khi ring buffer quay vong
+[PASS] TC09 (R4) Ghi mot phan khi khong du cho
+
+--- t_blocking ---
+[PASS] TC07 (R2) read() ngu khi rong va thuc day khi co du lieu
+[PASS] TC08 (R3) EOF khi buffer rong va khong con tien trinh ghi
+[PASS] TC10 (R5) write() ngu khi day va thuc day khi co cho
+[PASS] TC11 (R6) ghi toi da 64 byte la nguyen tu
+[PASS] TC21 (C2) tien trinh dang ngu khong giu lock cua thiet bi
+
+--- t_nonblock_signal ---
+[PASS] TC13 (R7) O_NONBLOCK tra EAGAIN
+[PASS] TC14 (R8) read() dang ngu nhan tin hieu
+[PASS] TC15 (R8) write() dang ngu nhan tin hieu
+
+--- t_efault_poll ---
+[PASS] TC16 (R9) read voi con tro user khong hop le
+[PASS] TC17 (R9) write voi con tro user khong hop le
+[PASS] TC18 (R10) poll theo trang thai buffer
+
+--- stress ---
+    tc12: writers=[1824530,1808905,1733926,1762389] doc=7129750 bytes=256708627
+[PASS] TC12 (R6, C1) ban ghi nguyen tu do dai thay doi, 4 luong ghi va 1 luong doc
+    t=10s written=2306241 read=2306243
+    t=20s written=4491346 read=4491279
+    t=30s written=6687934 read=6687866
+    t=40s written=8913875 read=8913807
+    t=50s written=11218580 read=11218512
+    t=60s written=13248596 read=13248531
+    writers: w0=3348860 w1=3268309 w2=3218115 w3=3413322 (total=13248606)
+    readers: r0=3304267 r1=3316255 r2=3352215 r3=3275869 (total=13248606)
+    tong_byte=847910784 thoi_gian=60.01s thong_luong=13.48 MB/s
+[PASS] TC20 (C1, R6) stress test 4 luong ghi va 4 luong doc
+
+--- t_module ---
+[PASS] TC01 (S1,S2) nap module tao tu dong hai thiet bi
+[PASS] TC02 (S3) tham so capacity
+[PASS] TC19 (R11) rmmod khi con file mo
+
+--- kernel log ---
+[PASS] TC22 (C3) kernel log khong co oops/BUG/WARNING trong suot qua trinh test
+
+=== Tong ket ===
+Dat: 23   Khong dat: 0
+KET QUA: TAT CA TEST CASE DEU DAT
